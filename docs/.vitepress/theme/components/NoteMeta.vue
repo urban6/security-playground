@@ -30,7 +30,7 @@ const note = computed(() => {
 }
 a {
   font-weight: 600;
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-brand-1);
 }
 a:hover {
   text-decoration: underline;

@@ -1,88 +1,78 @@
 <script setup lang="ts">
 // 화살표는 정보가 흐르는 방향이다. 읽기는 객체에서 주체로, 쓰기는 주체에서 객체로 흐른다.
 type Arrow = { act: string; ok: boolean; x: number; from: number; to: number }
-const HIGH = 30
-const ME = 110
-const LOW = 190
-const models: { name: string; goal: string; desc: string; arrows: Arrow[] }[] = [
+const HIGH = 14
+const ME = 78
+const LOW = 142
+const arrows = (up: boolean): Arrow[] => [
+  { act: '읽기', ok: !up, x: 58, from: HIGH, to: ME },
+  { act: '쓰기', ok: up, x: 114, from: ME, to: HIGH },
+  { act: '읽기', ok: up, x: 58, from: LOW, to: ME },
+  { act: '쓰기', ok: !up, x: 114, from: ME, to: LOW }
+]
+const models = [
   {
     name: 'Bell-LaPadula',
-    goal: '기밀성: 위로만 흐른다',
+    goal: '기밀성: 위로만',
+    color: 'blue',
     desc: '위 등급 읽기 금지, 위 등급 쓰기 허용, 아래 등급 읽기 허용, 아래 등급 쓰기 금지',
-    arrows: [
-      { act: '읽기', ok: false, x: 120, from: HIGH, to: ME },
-      { act: '쓰기', ok: true, x: 220, from: ME, to: HIGH },
-      { act: '읽기', ok: true, x: 120, from: LOW, to: ME },
-      { act: '쓰기', ok: false, x: 220, from: ME, to: LOW }
-    ]
+    arrows: arrows(true)
   },
   {
     name: 'Biba',
-    goal: '무결성: 아래로만 흐른다',
+    goal: '무결성: 아래로만',
+    color: 'orange',
     desc: '위 등급 읽기 허용, 위 등급 쓰기 금지, 아래 등급 읽기 금지, 아래 등급 쓰기 허용',
-    arrows: [
-      { act: '읽기', ok: true, x: 120, from: HIGH, to: ME },
-      { act: '쓰기', ok: false, x: 220, from: ME, to: HIGH },
-      { act: '읽기', ok: false, x: 120, from: LOW, to: ME },
-      { act: '쓰기', ok: true, x: 220, from: ME, to: LOW }
-    ]
+    arrows: arrows(false)
   }
 ]
 const levels = [
-  { y: HIGH, text: '높은 등급' },
+  { y: HIGH, text: '높음' },
   { y: ME, text: '주체' },
-  { y: LOW, text: '낮은 등급' }
+  { y: LOW, text: '낮음' }
 ]
 const dir = (a: Arrow) => Math.sign(a.to - a.from)
-const start = (a: Arrow) => a.from + dir(a) * 12
-const end = (a: Arrow) => a.to - dir(a) * 12
+const start = (a: Arrow) => a.from + dir(a) * 9
+const end = (a: Arrow) => a.to - dir(a) * 9
 const mid = (a: Arrow) => (a.from + a.to) / 2
 </script>
 
 <template>
   <figure>
-    <div class="models">
-      <div v-for="m in models" :key="m.name">
-        <p class="name">
-          <strong>{{ m.name }}</strong> {{ m.goal }}
-        </p>
-        <svg viewBox="0 0 300 220" role="img" :aria-label="`${m.name}: ${m.desc}`">
-          <g v-for="l in levels" :key="l.y">
-            <line x1="76" x2="296" :y1="l.y" :y2="l.y" :class="l.y === ME ? 'me' : 'level'" />
-            <text x="0" :y="l.y + 5" :class="{ strong: l.y === ME }">{{ l.text }}</text>
-          </g>
-          <g v-for="a in m.arrows" :key="a.act + a.from + a.to" :class="a.ok ? 'ok' : 'no'">
-            <line :x1="a.x" :x2="a.x" :y1="start(a)" :y2="end(a)" class="line" />
-            <path
-              :d="`M${a.x - 5} ${end(a) - dir(a) * 8} L${a.x} ${end(a)} L${a.x + 5} ${end(a) - dir(a) * 8}`"
-              class="line head"
-            />
-            <path
-              v-if="!a.ok"
-              :d="`M${a.x - 6} ${mid(a) - 6} l12 12 m0 -12 l-12 12`"
-              class="cross"
-            />
-            <text :x="a.x + 14" :y="mid(a) + 5">{{ a.act }}</text>
-          </g>
-        </svg>
-      </div>
+    <div v-for="m in models" :key="m.name">
+      <p :class="m.color">
+        <strong>{{ m.name }}</strong
+        ><br />{{ m.goal }}
+      </p>
+      <svg viewBox="0 0 160 156" role="img" :aria-label="`${m.name}: ${m.desc}`" :class="m.color">
+        <g v-for="l in levels" :key="l.y">
+          <line x1="34" x2="158" :y1="l.y" :y2="l.y" :class="l.y === ME ? 'me' : 'level'" />
+          <text x="0" :y="l.y + 4" :class="{ strong: l.y === ME }">{{ l.text }}</text>
+        </g>
+        <g v-for="a in m.arrows" :key="a.act + a.from + a.to" :class="a.ok ? 'ok' : 'no'">
+          <line :x1="a.x" :x2="a.x" :y1="start(a)" :y2="end(a)" class="line" />
+          <path
+            :d="`M${a.x - 5} ${end(a) - dir(a) * 7} L${a.x} ${end(a)} L${a.x + 5} ${end(a) - dir(a) * 7}`"
+            class="line head"
+          />
+          <path v-if="!a.ok" :d="`M${a.x - 5} ${mid(a) - 5} l10 10 m0 -10 l-10 10`" class="line cross" />
+          <text :x="a.x + 10" :y="mid(a) + 4">{{ a.act }}</text>
+        </g>
+      </svg>
     </div>
-    <figcaption class="caption">
-      그림 1. 화살표는 정보가 흐르는 방향이다. 실선은 허용, 점선에 ×표는 금지다. 같은 등급끼리는 두 모델 모두 읽고 쓸 수 있다.
-    </figcaption>
+    <figcaption>진한 화살표는 허용, ×는 금지다.</figcaption>
   </figure>
 </template>
 
 <style scoped>
 figure {
-  margin: 32px 0;
-}
-.models {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px 48px;
+  gap: 0 20px;
+  max-width: 480px;
+  margin: 24px 0 28px;
 }
-.vp-doc p.name {
+.vp-doc figure p {
   margin: 0 0 14px;
   font-size: 15px;
   line-height: 1.5;
@@ -90,22 +80,18 @@ figure {
 svg {
   display: block;
   width: 100%;
-  max-width: 340px;
+  max-width: 210px;
   height: auto;
 }
 text {
-  font-size: 14px;
+  font-size: 12.5px;
   fill: var(--vp-c-text-1);
 }
 .strong {
   font-weight: 700;
 }
-.no text {
-  fill: var(--vp-c-text-2);
-}
 .level {
-  stroke: #c9cbc8;
-  stroke-width: 1;
+  stroke: #d3d5d8;
 }
 .me {
   stroke: var(--vp-c-text-1);
@@ -113,27 +99,30 @@ text {
 }
 .line {
   fill: none;
-  stroke: var(--vp-c-text-1);
-  stroke-width: 1.8;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+.ok text {
+  font-weight: 600;
+  fill: currentColor;
+}
+.no text {
+  fill: var(--vp-c-text-2);
 }
 .no .line {
   stroke: var(--vp-c-text-3);
+  stroke-width: 1.4;
   stroke-dasharray: 2 4;
 }
-.no .head {
+.no .head,
+.no .cross {
   stroke-dasharray: none;
 }
-.cross {
-  fill: none;
-  stroke: #a33a2c;
-  stroke-width: 1.8;
-}
-.vp-doc figcaption.caption {
-  margin: 20px 0 0;
-}
-@media (max-width: 639px) {
-  .models {
-    grid-template-columns: 1fr;
-  }
+.vp-doc figcaption {
+  grid-column: 1 / -1;
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
 }
 </style>

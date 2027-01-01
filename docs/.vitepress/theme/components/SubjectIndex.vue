@@ -56,6 +56,7 @@ const rows = subjects.map((s) => ({ ...s, notes: data.filter((n) => n.dir === s.
   overflow-wrap: anywhere;
 }
 .index li a {
+  color: var(--vp-c-brand-1);
   font-size: 17px;
   line-height: 1.6;
 }

@@ -9,7 +9,7 @@ const recent = data.slice(0, 5)
 <template>
   <div class="home">
     <h1>공부하며 정리한 보안과 데이터베이스</h1>
-    <p class="lead">핵심은 짧게 요약하고, 나머지는 다시 읽기 좋게 풀어 적습니다.</p>
+    <p class="lead">다시 볼 때 금방 읽히도록 핵심만 짧게 적습니다.</p>
     <SubjectIndex />
     <section v-if="recent.length" class="recent">
       <h2>최근 글</h2>

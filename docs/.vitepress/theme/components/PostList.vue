@@ -78,9 +78,9 @@ defineProps<{ notes: Note[]; showSubject?: boolean; showSections?: boolean }>()
 .posts .sections a {
   display: inline-block;
   padding: 5px 0;
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-brand-1);
   text-decoration: underline;
-  text-decoration-color: var(--vp-c-divider);
+  text-decoration-color: #c5d6f0;
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
 }

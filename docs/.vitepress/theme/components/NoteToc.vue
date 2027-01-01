@@ -60,7 +60,8 @@ onUnmounted(() => observer?.disconnect())
   content: counter(toc);
   flex: 0 0 22px;
   padding: 6px 0;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .toc li a {
@@ -81,14 +82,14 @@ onUnmounted(() => observer?.disconnect())
   border: 1px solid var(--vp-c-divider);
   border-radius: 20px;
   background: var(--vp-c-bg);
-  color: var(--vp-c-text-1) !important;
+  color: var(--vp-c-brand-1) !important;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
   text-decoration: none !important;
 }
 .back:hover {
-  border-color: var(--vp-c-text-1);
+  border-color: var(--vp-c-brand-1);
 }
 @media (max-width: 639px) {
   .toc {
