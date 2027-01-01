@@ -7,6 +7,8 @@ export interface Note {
   summary: string
   date: string
   dir: string
+  /** 과목 안에서 공부하는 순서. 없으면 뒤에 둔다. */
+  order: number
   /** 글의 ## 제목. 과목 화면의 색인에 쓴다. */
   sections: { title: string; slug: string }[]
 }
@@ -26,6 +28,7 @@ export default createContentLoader('*/**/*.md', {
         summary: p.frontmatter.description ?? summaryOf(p.src ?? ''),
         date: toDate(p.frontmatter.date),
         dir: p.url.split('/')[1],
+        order: Number(p.frontmatter.order ?? 9999),
         sections: sectionsOf(p.html ?? '')
       }))
       .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'ko'))

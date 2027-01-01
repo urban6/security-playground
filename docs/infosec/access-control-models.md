@@ -1,5 +1,6 @@
 ---
 date: 2027-01-01
+order: 20
 description: DAC, MAC, RBAC는 무엇으로 권한을 정할까. Bell-LaPadula와 Biba는 어느 방향을 막을까.
 ---
 

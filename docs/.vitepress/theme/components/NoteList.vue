@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { data } from '../notes.data'
+import { notesOf } from '../format'
 import { repoUrl } from '../../subjects'
 import PostList from './PostList.vue'
 
 const props = defineProps<{ dir: string }>()
-const notes = computed(() => data.filter((n) => n.dir === props.dir))
+const notes = computed(() => notesOf(props.dir))
 
 // GitHub 새 파일 화면을 글 틀이 채워진 상태로 연다. 오늘 날짜는 브라우저에서 넣는다.
 const newNoteUrl = ref(`${repoUrl}/new/main/docs/${props.dir}`)

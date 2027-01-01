@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // 과목별 색인. 글 파일을 넣으면 제목이 저절로 들어간다.
 import { withBase } from 'vitepress'
-import { data } from '../notes.data'
+import { notesOf } from '../format'
 import { subjects } from '../../subjects'
 
-const rows = subjects.map((s) => ({ ...s, notes: data.filter((n) => n.dir === s.dir) }))
+const rows = subjects.map((s) => ({ ...s, notes: notesOf(s.dir) }))
 </script>
 
 <template>
