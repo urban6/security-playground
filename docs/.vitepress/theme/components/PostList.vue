@@ -3,7 +3,7 @@ import { withBase } from 'vitepress'
 import type { Note } from '../notes.data'
 import { koDate, subjectName } from '../format'
 
-defineProps<{ notes: Note[]; showSubject?: boolean }>()
+defineProps<{ notes: Note[]; showSubject?: boolean; showSections?: boolean }>()
 </script>
 
 <template>
@@ -15,6 +15,11 @@ defineProps<{ notes: Note[]; showSubject?: boolean }>()
         <span v-if="showSubject">{{ subjectName(n.dir) }}</span>
         <time v-if="n.date" :datetime="n.date">{{ koDate(n.date) }}</time>
       </p>
+      <ul v-if="showSections && n.sections.length" class="sections" :aria-label="`${n.title}의 목차`">
+        <li v-for="s in n.sections" :key="s.slug">
+          <a :href="`${withBase(n.url)}#${s.slug}`">{{ s.title }}</a>
+        </li>
+      </ul>
     </article>
   </div>
 </template>
@@ -56,5 +61,30 @@ defineProps<{ notes: Note[]; showSubject?: boolean }>()
   font-size: 14px;
   line-height: 1.6;
   color: var(--vp-c-text-2);
+}
+.posts .sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.posts .sections li {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.posts .sections a {
+  display: inline-block;
+  padding: 5px 0;
+  color: var(--vp-c-text-1);
+  text-decoration: underline;
+  text-decoration-color: var(--vp-c-divider);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.posts .sections a:hover {
+  text-decoration-color: currentColor;
 }
 </style>

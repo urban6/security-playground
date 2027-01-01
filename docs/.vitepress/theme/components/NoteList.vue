@@ -18,7 +18,7 @@ onMounted(() => {
 
 <template>
   <div class="list">
-    <PostList v-if="notes.length" :notes="notes" />
+    <PostList v-if="notes.length" :notes="notes" show-sections />
     <p v-else>아직 올린 글이 없습니다.</p>
     <p class="new"><a :href="newNoteUrl" target="_blank" rel="noreferrer">새 글 쓰기</a></p>
   </div>

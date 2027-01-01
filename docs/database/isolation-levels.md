@@ -11,9 +11,9 @@ import Walls from './_isolation-levels/Walls.vue'
 
 ::: tip
 - 격리 수준은 다른 트랜잭션의 변경이 **나에게 언제 보이는지**를 정한다.
-- 수준은 네 단계다. 한 단계 올릴 때마다 dirty read, non-repeatable read, phantom read를 **차례로 하나씩** 더 막는다.
-- 기본값은 InnoDB가 **REPEATABLE READ**, PostgreSQL이 **READ COMMITTED**다.
-- InnoDB의 일반 `SELECT`는 스냅샷을 읽고, `FOR UPDATE`는 최신 커밋 값을 찾아간다. 둘을 섞을 때 조심한다.
+- [네 단계](#네-단계)다. 한 단계 올릴 때마다 [dirty, non-repeatable, phantom read](#세-가지-이상-현상)를 차례로 하나씩 더 막는다.
+- 기본값은 InnoDB가 **REPEATABLE READ**, PostgreSQL이 **READ COMMITTED**이고, [표준과 다르게 동작하는 곳](#표준과-실제-db)이 있다.
+- InnoDB에서는 일반 `SELECT`와 `FOR UPDATE`를 [섞을 때 조심한다](#innodb에서-조심할-곳). 앞은 스냅샷을, 뒤는 최신 커밋 값을 찾아간다.
 :::
 
 두 트랜잭션이 같은 데이터를 동시에 다루면 서로의 변경이 섞여 보일 수 있다. 완전히 막으면 안전하지만 서로 기다리는 시간이 늘어난다. 그래서 얼마나 막을지를 네 단계로 나누어 고르게 한 것이 격리 수준이다.
