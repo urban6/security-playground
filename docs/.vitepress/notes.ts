@@ -1,4 +1,4 @@
-// docs/<과목>/ 아래의 .md 파일을 읽어 사이드바를 만든다. 파일만 추가하면 메뉴에 자동으로 나온다.
+// docs/<과목>/ 아래의 .md 파일에서 제목, 요약, 순서를 읽는다. 파일만 추가하면 목록에 자동으로 나온다.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -63,11 +63,28 @@ function orderOf(src: string): number {
   return Number.isFinite(n) ? n : Number.MAX_SAFE_INTEGER
 }
 
-export function buildSidebar(): DefaultTheme.SidebarItem[] {
-  return subjects.map((s) => ({
-    text: s.title,
-    link: `/${s.dir}/`,
-    collapsed: false,
-    items: readDir(path.join(docsDir, s.dir), `/${s.dir}/`)
-  }))
+/** 화면에는 보이지 않고, 글 아래의 이전 글과 다음 글을 과목 안에서 잇는 데 쓴다. */
+export function buildSidebar(): DefaultTheme.SidebarMulti {
+  return Object.fromEntries(
+    subjects.map((s) => [`/${s.dir}/`, readDir(path.join(docsDir, s.dir), `/${s.dir}/`)])
+  )
+}
+
+/** 목록에 보일 한두 문장. frontmatter의 description, 없으면 첫 문단을 쓴다. */
+export function summaryOf(src: string): string {
+  const { front, body } = split(src)
+  const fromFront = field(front, 'description')
+  if (fromFront) return fromFront
+  const text = body
+    .replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/^(```|~~~)[\s\S]*?^\1/gm, '')
+    .split(/\r?\n\s*\r?\n/)
+    .map((b) => b.trim())
+    .find((b) => b && !/^(#|:::|<|\||[-*+]\s|\d+\.\s|>|!\[)/.test(b))
+  if (!text) return ''
+  const plain = text
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[`*]/g, '')
+    .replace(/\s+/g, ' ')
+  return plain.length > 120 ? `${plain.slice(0, 120).trimEnd()}…` : plain
 }

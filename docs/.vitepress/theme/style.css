@@ -1,91 +1,269 @@
-/* 색과 글꼴은 여기서만 바꾼다. */
+/* 흰 종이에 글을 읽는 화면. 색과 글꼴은 여기서만 바꾼다. */
 :root {
+  color-scheme: only light;
+
   --vp-font-family-base: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
     'Malgun Gothic', sans-serif;
   --vp-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'D2Coding', monospace;
 
-  --vp-c-brand-1: #1f6f5c;
-  --vp-c-brand-2: #2a8570;
-  --vp-c-brand-3: #1f6f5c;
-  --vp-c-brand-soft: rgba(31, 111, 92, 0.1);
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #ffffff;
+  --vp-c-bg-soft: #f7f7f6;
+  --vp-c-text-1: #222426;
+  --vp-c-text-2: #63686d;
+  --vp-c-text-3: #8b9095;
+  --vp-c-divider: #e6e6e4;
+  --vp-c-gutter: #e6e6e4;
 
-  /* 설명 그림에서 쓰는 뜻이 있는 색: 문제가 생김, 기다림 */
-  --pg-alert: #b23a1e;
-  --pg-alert-soft: rgba(210, 82, 46, 0.12);
-  --pg-wait: #7a5a00;
-  --pg-wait-soft: rgba(201, 152, 20, 0.16);
+  --vp-c-brand-1: #1b5e4f;
+  --vp-c-brand-2: #1b5e4f;
+  --vp-c-brand-3: #1b5e4f;
+  --vp-c-brand-soft: #eef3f1;
+
+  --vp-code-color: var(--vp-c-text-1);
+  --vp-code-bg: #f3f3f1;
+  --vp-code-block-bg: #f7f7f6;
 }
 
-.dark {
-  --vp-c-brand-1: #7cc9b2;
-  --vp-c-brand-2: #5fb39b;
-  --vp-c-brand-3: #2a8570;
-  --vp-c-brand-soft: rgba(124, 201, 178, 0.14);
-
-  --pg-alert: #f3987c;
-  --pg-alert-soft: rgba(243, 152, 124, 0.15);
-  --pg-wait: #e3bd58;
-  --pg-wait-soft: rgba(227, 189, 88, 0.15);
-}
-
-/* 한국어 본문은 낱말 단위로 줄을 바꾸고, 줄 간격을 조금 넓힌다. */
+/* 한국어 본문은 낱말 단위로 줄을 바꾼다. */
 body {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
+
+/* 위쪽 메뉴 */
+.VPNavBar .divider-line {
+  background-color: var(--vp-c-divider) !important;
+}
+.VPNavBarSearch .DocSearch-Button {
+  background: none;
+}
+.VPNavBar .title {
+  font-weight: 700;
+}
+
+/* 본문 */
+.vp-doc {
+  font-size: 17px;
+}
 .vp-doc p,
 .vp-doc li {
-  line-height: 1.8;
+  line-height: 1.9;
+}
+.vp-doc p {
+  margin: 20px 0;
 }
 .vp-doc h1 {
-  letter-spacing: -0.02em;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.022em;
+}
+.vp-doc h1 + p {
+  margin-top: 28px;
+}
+.vp-doc h2 {
+  margin: 60px 0 0;
+  padding: 0;
+  border: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+}
+.vp-doc h3 {
+  margin: 40px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.vp-doc h2 + p,
+.vp-doc h3 + p {
+  margin-top: 14px;
+}
+.vp-doc a {
+  font-weight: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.vp-doc :not(pre) > code {
+  font-size: 0.88em;
+  padding: 2px 5px;
+}
+.vp-doc [class*='language-'] code {
+  font-size: 14.5px;
+}
+.vp-doc blockquote {
+  margin: 28px 0;
+  padding: 0 0 0 20px;
+  border-left: 1px solid var(--vp-c-text-3);
+}
+
+/* 표는 책처럼 가로줄만 쓴다. */
+.vp-doc .table-wrap {
+  margin: 28px 0;
+  overflow-x: auto;
 }
 .vp-doc table {
-  font-size: 15px;
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--vp-c-text-1);
+  border-bottom: 1.5px solid var(--vp-c-text-1);
+  font-size: 15.5px;
+}
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  background: none;
+  border-top: 1px solid var(--vp-c-divider);
+}
+.vp-doc thead tr {
+  border-top: 0;
+  border-bottom: 1px solid var(--vp-c-text-1);
+}
+.vp-doc th,
+.vp-doc td {
+  padding: 10px 14px 10px 0;
+  border: 0;
+  background: none;
+  line-height: 1.6;
+  vertical-align: top;
 }
 .vp-doc th {
+  color: var(--vp-c-text-1);
+  font-size: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+.vp-doc th:last-child,
+.vp-doc td:last-child {
+  padding-right: 0;
+}
+
+/* 첫 칸 제목이 비어 있으면 순서를 적은 표로 보고, 나머지 칸의 너비를 같게 맞춘다. */
+.vp-doc table:has(th:first-child:empty) {
+  table-layout: fixed;
+}
+.vp-doc th:first-child:empty {
+  width: 32px;
+}
+
+/* 표와 그림 아래의 설명. <p class="caption">…</p> */
+.vp-doc .caption {
+  margin: -16px 0 32px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+/* ::: 상자는 배경 없이 위아래 줄로만 구분한다. */
+.vp-doc .custom-block {
+  margin: 28px 0;
+  padding: 16px 0;
+  border: 0;
+  border-block: 1px solid var(--vp-c-divider);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+}
+.vp-doc .custom-block p {
+  margin: 6px 0;
+  line-height: 1.8;
+}
+.vp-doc .custom-block .custom-block-title {
+  margin: 0;
+  font-weight: 700;
+}
+.vp-doc .custom-block code {
+  font-size: 0.88em;
+  color: inherit;
+  background: var(--vp-code-bg);
+}
+.vp-doc .custom-block.details + .custom-block.details {
+  margin-top: -29px;
+}
+.vp-doc .custom-block.details summary {
+  margin: 0;
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.7;
+}
+
+/* ::: tip 은 글 맨 위의 요약이다. 이것만 읽어도 복습이 되게 적는다. */
+.vp-doc .custom-block.tip {
+  margin: 32px 0 40px;
+  padding: 20px 24px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+}
+.vp-doc .custom-block.tip ul,
+.vp-doc .custom-block.tip ol {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.vp-doc .custom-block.tip li {
+  line-height: 1.75;
+}
+.vp-doc .custom-block.tip li + li {
+  margin-top: 6px;
+}
+.vp-doc .custom-block.tip code {
+  background: #ebebe8;
+}
+
+/* 오른쪽 차례 */
+.VPDocAsideOutline .content {
+  border: 0 !important;
+  padding-left: 0 !important;
+}
+.VPDocAsideOutline .outline-marker {
+  display: none;
+}
+.VPDocAsideOutline .outline-link {
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 5px 0;
+  white-space: normal;
+}
+
+/* 글 아래의 이전 글, 다음 글 */
+.VPDocFooter .pager-link {
+  padding: 8px 0;
+  border: 0;
+}
+.VPDocFooter .pager-link .title {
+  color: var(--vp-c-text-1);
+}
+
+@media (min-width: 960px) {
+  .VPDoc {
+    padding-top: 72px !important;
+  }
 }
 @media (max-width: 639px) {
+  .vp-doc .custom-block.tip {
+    padding: 16px 18px 14px;
+  }
+  .vp-doc {
+    font-size: 16.5px;
+  }
+  .vp-doc h1 {
+    font-size: 27px;
+  }
+  .vp-doc h2 {
+    margin-top: 48px;
+    font-size: 21px;
+  }
+  .vp-doc h3 {
+    font-size: 18px;
+  }
   .vp-doc table {
     font-size: 14px;
   }
   .vp-doc th,
   .vp-doc td {
-    padding: 8px 10px;
-  }
-}
-
-/* 글마다 따로 디자인한 페이지. frontmatter에 aside: false, pageClass: designed 를 적는다. */
-.designed .vp-doc h1 {
-  font-size: 40px;
-  line-height: 1.25;
-  font-weight: 750;
-}
-.designed .vp-doc .lead {
-  max-width: 40em;
-  margin: 16px 0 0;
-  font-size: 18px;
-  line-height: 1.75;
-  color: var(--vp-c-text-2);
-}
-.designed .vp-doc h2 {
-  margin-top: 64px;
-  padding-top: 0;
-  border-top: 0;
-  font-size: 26px;
-  font-weight: 700;
-}
-@media (max-width: 639px) {
-  .designed .vp-doc h1 {
-    font-size: 30px;
-  }
-  .designed .vp-doc .lead {
-    font-size: 16px;
-  }
-  .designed .vp-doc h2 {
-    margin-top: 48px;
-    font-size: 22px;
+    padding-right: 10px;
   }
 }

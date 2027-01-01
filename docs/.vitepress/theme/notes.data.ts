@@ -1,9 +1,10 @@
 import { createContentLoader } from 'vitepress'
-import { titleOf } from '../notes'
+import { summaryOf, titleOf } from '../notes'
 
 export interface Note {
   url: string
   title: string
+  summary: string
   date: string
   dir: string
 }
@@ -19,6 +20,7 @@ export default createContentLoader('*/**/*.md', {
       .map((p) => ({
         url: p.url,
         title: p.frontmatter.title ?? titleOf(p.src ?? '', decodeURI(p.url.split('/').pop()!)),
+        summary: p.frontmatter.description ?? summaryOf(p.src ?? ''),
         date: toDate(p.frontmatter.date),
         dir: p.url.split('/')[1]
       }))

@@ -8,35 +8,44 @@ export default defineConfig({
   lang: 'ko-KR',
   title: 'Security Playground',
   description: '보안과 데이터베이스를 공부하며 정리한 노트',
+  // 기기가 어두운 모드여도 항상 흰 화면으로 보인다.
+  appearance: false,
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: 'localhostLinks',
   srcExclude: ['**/_*.md'],
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/security-playground/favicon.svg' }],
-    ['meta', { name: 'theme-color', content: '#1f6f5c' }]
+    ['meta', { name: 'theme-color', content: '#ffffff' }],
+    ['meta', { name: 'color-scheme', content: 'light' }]
   ],
   markdown: {
-    lineNumbers: true,
+    theme: 'github-light',
+    config(md) {
+      // 넓은 표는 좁은 화면에서 표만 옆으로 밀리게 한다.
+      md.renderer.rules.table_open = () => '<div class="table-wrap"><table>\n'
+      md.renderer.rules.table_close = () => '</table></div>\n'
+    },
     container: {
-      tipLabel: '핵심',
+      tipLabel: '요약',
       infoLabel: '참고',
       warningLabel: '헷갈리는 점',
       dangerLabel: '주의',
       detailsLabel: '펼쳐 보기'
     }
   },
+  transformPageData(page) {
+    // 글 목록은 과목 화면에 두고, 글 옆에는 메뉴를 띄우지 않는다.
+    page.frontmatter.sidebar ??= false
+  },
   themeConfig: {
     nav: subjects.map((s) => ({ text: s.title, link: `/${s.dir}/`, activeMatch: `^/${s.dir}/` })),
     sidebar: buildSidebar(),
     socialLinks: [{ icon: 'github', link: repoUrl, ariaLabel: 'GitHub 저장소' }],
-    editLink: { pattern: `${repoUrl}/edit/main/docs/:path`, text: 'GitHub에서 이 글 고치기' },
-    outline: { level: [2, 3], label: '이 글의 차례' },
+    editLink: { pattern: `${repoUrl}/edit/main/docs/:path`, text: '이 글 고치기' },
+    outline: { level: [2, 3], label: '차례' },
     docFooter: { prev: '이전 글', next: '다음 글' },
     lastUpdated: { text: '마지막 수정', formatOptions: { dateStyle: 'medium', forceLocale: true } },
-    darkModeSwitchLabel: '화면 모드',
-    lightModeSwitchTitle: '밝은 화면으로',
-    darkModeSwitchTitle: '어두운 화면으로',
     sidebarMenuLabel: '메뉴',
     returnToTopLabel: '맨 위로',
     externalLinkIcon: true,
