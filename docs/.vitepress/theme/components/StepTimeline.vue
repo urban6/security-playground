@@ -89,7 +89,8 @@ const state = computed(() => Object.assign({}, ...steps.value.slice(0, shown.val
         >
           <span class="who">{{ i + 1 }}. {{ actors[s.who] }}</span>
           <code>{{ s.code }}</code>
-          <span v-if="s.out && i < shown" class="out" :class="s.tone">{{ s.out }}</span>
+          <!-- 결과 자리를 미리 잡아 두어, 넘길 때 버튼이 밀리지 않게 한다. -->
+          <span v-if="s.out" class="out" :class="[s.tone, { hidden: i >= shown }]">{{ s.out }}</span>
         </li>
       </ol>
     </div>
@@ -275,6 +276,9 @@ input {
   font-size: 14px;
   font-weight: 600;
 }
+.out.hidden {
+  visibility: hidden;
+}
 .alert.out,
 .alert.verdict {
   background: var(--pg-alert-soft);
@@ -313,6 +317,7 @@ input {
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
+  user-select: none;
 }
 .controls button:hover:not(:disabled) {
   border-color: var(--vp-c-brand-1);
