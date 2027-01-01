@@ -45,7 +45,7 @@ description: 목록에 보일 한두 문장
 - `::: details 질문` 누르면 답이 펼쳐지는 확인 문제
 - `::: warning` 헷갈리는 점
 - 상자는 모두 `:::`로 닫습니다.
-- 그 글에만 쓰는 그림은 글 옆에 `_`로 시작하는 폴더를 만들어 Vue 컴포넌트로 둡니다. 예: `docs/database/_isolation-levels`
+- 그 글에만 쓰는 그림은 글 옆에 `_`로 시작하는 폴더를 만들어 Vue 컴포넌트로 둡니다. 예: `docs/infosec/_access-control-models`
 
 ### 컴퓨터에서
 
