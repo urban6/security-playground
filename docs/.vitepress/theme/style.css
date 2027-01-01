@@ -1,0 +1,47 @@
+/* 색과 글꼴은 여기서만 바꾼다. */
+:root {
+  --vp-font-family-base: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Malgun Gothic', sans-serif;
+  --vp-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'D2Coding', monospace;
+
+  --vp-c-brand-1: #1f6f5c;
+  --vp-c-brand-2: #2a8570;
+  --vp-c-brand-3: #1f6f5c;
+  --vp-c-brand-soft: rgba(31, 111, 92, 0.1);
+}
+
+.dark {
+  --vp-c-brand-1: #7cc9b2;
+  --vp-c-brand-2: #5fb39b;
+  --vp-c-brand-3: #2a8570;
+  --vp-c-brand-soft: rgba(124, 201, 178, 0.14);
+}
+
+/* 한국어 본문은 낱말 단위로 줄을 바꾸고, 줄 간격을 조금 넓힌다. */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.8;
+}
+.vp-doc h1 {
+  letter-spacing: -0.02em;
+}
+.vp-doc table {
+  font-size: 15px;
+}
+.vp-doc th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .vp-doc table {
+    font-size: 14px;
+  }
+  .vp-doc th,
+  .vp-doc td {
+    padding: 8px 10px;
+  }
+}

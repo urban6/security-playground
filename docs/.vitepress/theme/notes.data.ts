@@ -1,0 +1,31 @@
+import { createContentLoader } from 'vitepress'
+import { titleOf } from '../notes'
+
+export interface Note {
+  url: string
+  title: string
+  date: string
+  dir: string
+}
+
+declare const data: Note[]
+export { data }
+
+export default createContentLoader('*/**/*.md', {
+  includeSrc: true,
+  transform: (pages): Note[] =>
+    pages
+      .filter((p) => !p.url.endsWith('/') && !/\/_[^/]*$/.test(p.url))
+      .map((p) => ({
+        url: p.url,
+        title: p.frontmatter.title ?? titleOf(p.src ?? '', decodeURI(p.url.split('/').pop()!)),
+        date: toDate(p.frontmatter.date),
+        dir: p.url.split('/')[1]
+      }))
+      .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'ko'))
+})
+
+function toDate(v: unknown): string {
+  const d = v ? new Date(v as string) : null
+  return d && !Number.isNaN(d.getTime()) ? d.toISOString().slice(0, 10) : ''
+}
