@@ -1,54 +1,73 @@
 ---
 date: 2027-01-01
+description: 격리 수준마다 다른 트랜잭션의 변경이 얼마나 보이는지, 두 트랜잭션을 한 단계씩 넘겨 보며 정리한 노트
+aside: false
+pageClass: designed
 ---
+
+<script setup>
+import { ref } from 'vue'
+import Walls from './_isolation-levels/Walls.vue'
+import { anomalies, engines, gauges, levels, lockingReads, quiz, table } from './_isolation-levels/data'
+
+const level = ref('rc')
+</script>
 
 # 트랜잭션 격리 수준
 
-::: info 예시 글
-화면이 어떻게 보이는지 확인하려고 넣은 글입니다.
-:::
+<p class="lead">다른 트랜잭션이 바꾼 값이 나에게도 보일까? 격리 수준은 둘 사이에 세우는 벽이다. 벽이 촘촘할수록 이상 현상은 줄고, 기다리거나 다시 시도할 일은 늘어난다.</p>
 
-격리 수준은 동시에 도는 트랜잭션이 서로의 변경을 어디까지 볼 수 있는지 정한다. 높일수록 이상 현상은 줄고 동시성은 떨어진다.
-
-## 이상 현상
+<Walls v-model="level" />
 
 - **Dirty read**: 아직 커밋되지 않은 값을 읽는다.
-- **Non-repeatable read**: 같은 행을 두 번 읽었는데 값이 다르다.
-- **Phantom read**: 같은 조건으로 두 번 조회했는데 행이 새로 생기거나 사라진다.
+- **Non-repeatable read**: 같은 행을 다시 읽었더니 값이 바뀌었거나 행이 사라졌다.
+- **Phantom read**: 같은 조건으로 다시 조회했더니 결과에 들어오는 행이 달라졌다.
 
-## 수준별로 허용하는 현상
+## 두 트랜잭션을 한 단계씩
 
-SQL 표준 기준이다.
+`account` 테이블에는 1번 계좌에 1000, 2번 계좌에 3000이 있다. A와 B는 같은 격리 수준이고, 결과는 InnoDB 기준이다. B가 시작을 따로 적지 않은 경우도 커밋할 때까지가 한 트랜잭션이다.
 
-| 격리 수준 | Dirty | Non-repeatable | Phantom |
-| --- | :---: | :---: | :---: |
-| READ UNCOMMITTED | 가능 | 가능 | 가능 |
-| READ COMMITTED | 막음 | 가능 | 가능 |
-| REPEATABLE READ | 막음 | 막음 | 가능 |
-| SERIALIZABLE | 막음 | 막음 | 막음 |
+<StepTimeline
+  v-model:view="level"
+  :actors="['트랜잭션 A', '트랜잭션 B']"
+  :scenes="anomalies" scene-label="현상"
+  :views="levels" view-label="격리 수준"
+  :gauges="gauges"
+/>
 
-::: tip 핵심
-아래로 내려갈 때마다 막는 현상이 하나씩 늘어난다.
-:::
+## 표준과 실제 DB의 차이
 
-## InnoDB에서는
+테두리가 있는 칸이 표준과 다르다. 교과서의 표는 대개 SQL 표준이다.
 
-기본값은 `REPEATABLE READ`다. 일반 `SELECT`는 트랜잭션에서 처음 읽은 시점의 스냅샷을 계속 본다.
+<CompareTable
+  corner="격리 수준"
+  :cols="['Dirty', 'Non-repeatable', 'Phantom']"
+  :rows="levels.map((l) => l.label)"
+  :sets="table"
+  legend="비교 기준"
+/>
 
-```sql
-SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+## REPEATABLE READ에서 잠금 읽기를 섞으면
 
-START TRANSACTION;
-SELECT balance FROM account WHERE id = 1;
--- 다른 세션이 balance를 바꾸고 커밋
-SELECT balance FROM account WHERE id = 1; -- 바뀐 값이 보인다
-COMMIT;
-```
+InnoDB의 일반 `SELECT`는 잠그지 않고 스냅샷을 읽는다. `SELECT ... FOR UPDATE`, `UPDATE`, `DELETE`는 행을 잠가야 하므로 최신 커밋 값을 찾아간다. 둘을 섞으면 한 트랜잭션 안에서 두 시점이 만난다.
 
-::: warning 헷갈리는 점
-`SELECT ... FOR UPDATE`는 스냅샷이 아니라 최신 커밋 값을 읽고 잠근다. 그래서 같은 트랜잭션 안에서도 일반 `SELECT`와 결과가 다를 수 있다.
-:::
+MariaDB는 `innodb_snapshot_isolation`으로 이때의 동작을 정한다. 11.6.2부터 기본값이 ON이고, 10.11과 11.4 LTS는 OFF다.
 
-::: details 확인 문제: REPEATABLE READ에서 표준이 허용하는 현상은?
-Phantom read.
-:::
+<StepTimeline
+  :actors="['트랜잭션 A', '트랜잭션 B']"
+  :scenes="lockingReads" scene-label="다시 읽는 대상"
+  :views="engines" view-label="DB와 설정"
+  :gauges="gauges"
+/>
+
+읽은 값을 고쳐 쓸 생각이라면 처음부터 `FOR UPDATE`로 읽는다. 그러면 InnoDB가 훑은 범위를 잠가서, 다른 트랜잭션은 그 행을 고치거나 사이에 새 행을 넣지 못하고 기다린다.
+
+## 눌러서 확인하기
+
+<QuizSet :items="quiz" />
+
+## 참고한 문서
+
+- [MariaDB, SET TRANSACTION](https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/set-commands/set-transaction)
+- [PostgreSQL, Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+- [MySQL, Consistent Nonlocking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html)

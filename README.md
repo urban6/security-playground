@@ -46,9 +46,17 @@ npm run docs:dev   # http://localhost:5173/security-playground/
 
 `::: tip`, `::: info`, `::: warning`, `::: danger`, `::: details 제목`으로 열고 `:::`로 닫습니다.
 
-## 움직이는 설명 넣기
+## 글마다 디자인한 페이지
 
-`docs/.vitepress/theme/components`에 Vue 컴포넌트를 만들고 `theme/index.ts`에 등록하면 글에서 태그로 쓸 수 있습니다.
+`docs/database/isolation-levels.md`가 견본입니다. frontmatter에 `aside: false`와 `pageClass: designed`를 적고, 아래 부품에 데이터를 넣어 씁니다. 그 글에만 쓰는 그림과 데이터는 글 옆에 `_`로 시작하는 폴더를 만들어 둡니다.
+
+| 부품 | 쓰임 |
+| --- | --- |
+| `<StepTimeline>` | 두 주체가 주고받는 과정을 한 단계씩 넘겨 보기 |
+| `<CompareTable>` | 기준을 바꿔 가며 보는 비교표 |
+| `<QuizSet>` | 고르면 바로 이유가 나오는 확인 문제 |
+
+새 부품은 `docs/.vitepress/theme/components`에 만들고 `theme/index.ts`에 등록합니다. 검색에는 `.md` 본문만 들어가므로, 찾고 싶은 낱말은 본문에도 적습니다.
 
 ## 글꼴
 

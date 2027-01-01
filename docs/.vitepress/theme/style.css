@@ -8,6 +8,12 @@
   --vp-c-brand-2: #2a8570;
   --vp-c-brand-3: #1f6f5c;
   --vp-c-brand-soft: rgba(31, 111, 92, 0.1);
+
+  /* 설명 그림에서 쓰는 뜻이 있는 색: 문제가 생김, 기다림 */
+  --pg-alert: #b23a1e;
+  --pg-alert-soft: rgba(210, 82, 46, 0.12);
+  --pg-wait: #7a5a00;
+  --pg-wait-soft: rgba(201, 152, 20, 0.16);
 }
 
 .dark {
@@ -15,6 +21,11 @@
   --vp-c-brand-2: #5fb39b;
   --vp-c-brand-3: #2a8570;
   --vp-c-brand-soft: rgba(124, 201, 178, 0.14);
+
+  --pg-alert: #f3987c;
+  --pg-alert-soft: rgba(243, 152, 124, 0.15);
+  --pg-wait: #e3bd58;
+  --pg-wait-soft: rgba(227, 189, 88, 0.15);
 }
 
 /* 한국어 본문은 낱말 단위로 줄을 바꾸고, 줄 간격을 조금 넓힌다. */
@@ -43,5 +54,38 @@ body {
   .vp-doc th,
   .vp-doc td {
     padding: 8px 10px;
+  }
+}
+
+/* 글마다 따로 디자인한 페이지. frontmatter에 aside: false, pageClass: designed 를 적는다. */
+.designed .vp-doc h1 {
+  font-size: 40px;
+  line-height: 1.25;
+  font-weight: 750;
+}
+.designed .vp-doc .lead {
+  max-width: 40em;
+  margin: 16px 0 0;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--vp-c-text-2);
+}
+.designed .vp-doc h2 {
+  margin-top: 64px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+@media (max-width: 639px) {
+  .designed .vp-doc h1 {
+    font-size: 30px;
+  }
+  .designed .vp-doc .lead {
+    font-size: 16px;
+  }
+  .designed .vp-doc h2 {
+    margin-top: 48px;
+    font-size: 22px;
   }
 }
